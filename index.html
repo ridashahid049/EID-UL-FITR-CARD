@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid ul-Fitr Greeting Card — Rida Shahid</title>
+
+  <!-- Google Fonts: Cinzel Decorative (regal headings), Cormorant Garamond (elegant body), Pinyon Script (signature) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES — Design Tokens
+    ============================================= */
+    :root {
+      --brinjal:       #3B1040;   /* deep eggplant purple */
+      --brinjal-dark:  #220829;   /* darkest shade */
+      --brinjal-mid:   #571868;   /* mid purple */
+      --brinjal-light: #7C3491;   /* lighter accent */
+      --gold:          #C9A84C;   /* primary gold */
+      --gold-light:    #E8C96A;   /* highlight gold */
+      --gold-pale:     #F5E6A3;   /* pale shimmer */
+      --white:         #FDFAF3;   /* warm off-white */
+      --shadow:        rgba(15, 3, 20, 0.8);
+      --card-w:        400px;
+      --card-h:        520px;
+    }
+
+    /* =============================================
+       RESET & BASE STYLES
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      /* Deep radial gradient background */
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 20%, rgba(87,24,104,0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 100% 80% at 50% 100%, rgba(34,8,41,0.9) 0%, transparent 70%),
+        linear-gradient(160deg, #1A0522 0%, #2E0A38 40%, #1A0522 100%);
+    }
+
+    /* =============================================
+       BACKGROUND STAR FIELD — decorative
+    ============================================= */
+    #bg-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Each star is a small span injected by JS */
+    #bg-stars span {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold-pale);
+      opacity: 0;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0;          transform: scale(0.4); }
+      50%       { opacity: var(--op); transform: scale(1);   }
+    }
+
+    /* =============================================
+       SCENE WRAPPER
+    ============================================= */
+    .scene {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.4rem;
+      padding: 2.5rem 1rem 3rem;
+    }
+
+    /* Ambient header label */
+    .scene-label {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(0.6rem, 2vw, 0.85rem);
+      letter-spacing: 0.3em;
+      color: rgba(245, 230, 163, 0.4);
+      text-transform: uppercase;
+    }
+
+    /* =============================================
+       CARD CONTAINER — 3D perspective wrapper
+    ============================================= */
+    .card-container {
+      position: relative;
+      width: var(--card-w);
+      height: var(--card-h);
+      perspective: 1400px;
+    }
+
+    /* =============================================
+       AMBIENT CARD GLOW — pulsing aura behind card
+    ============================================= */
+    .card-glow {
+      position: absolute;
+      inset: -30px;
+      border-radius: 24px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.14) 0%, transparent 70%);
+      pointer-events: none;
+      animation: pulseAura 3.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { opacity: 0.5; transform: scale(0.97); }
+      50%       { opacity: 1;   transform: scale(1.03); }
+    }
+
+    /* =============================================
+       RIBBON SYSTEM
+    ============================================= */
+    .ribbon-wrap {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: calc(100% + 20px);
+      pointer-events: none;
+      z-index: 15;
+      /* Default: visible */
+      opacity: 1;
+      transition: opacity 0.5s cubic-bezier(0.4,0,0.2,1),
+                  transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* Vertical ribbon strip */
+    .ribbon-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 100%;
+      background: linear-gradient(
+        180deg,
+        #fff 0%, #ede5d8 25%, #fff 50%, #ede5d8 75%, #fff 100%
+      );
+      border-radius: 3px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.18), -2px 0 8px rgba(0,0,0,0.12);
+    }
+
+    /* Horizontal ribbon strip */
+    .ribbon-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 24px;
+      background: linear-gradient(
+        90deg,
+        #fff 0%, #ede5d8 25%, #fff 50%, #ede5d8 75%, #fff 100%
+      );
+      border-radius: 3px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18), 0 -2px 8px rgba(0,0,0,0.12);
+    }
+
+    /* Bow assembly, centered on ribbon cross */
+    .ribbon-bow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90px;
+      height: 90px;
+    }
+
+    /* Each loop of the bow */
+    .bow-loop {
+      position: absolute;
+      width: 36px;
+      height: 24px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: linear-gradient(130deg, #fff 20%, #d8d0c4 100%);
+      box-shadow:
+        inset 0 -3px 6px rgba(0,0,0,0.12),
+        0 3px 6px rgba(0,0,0,0.22);
+      top: 24px;
+    }
+
+    .bow-loop.left  {
+      left: 8px;
+      transform: rotate(-22deg);
+      transform-origin: right center;
+    }
+    .bow-loop.right {
+      right: 8px;
+      transform: rotate(22deg) scaleX(-1);
+      transform-origin: left center;
+    }
+
+    /* Center knot */
+    .bow-knot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff 20%, #bbb 100%);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    }
+
+    /* Ribbon tails hanging below knot */
+    .bow-tail {
+      position: absolute;
+      bottom: 8px;
+      width: 14px;
+      height: 30px;
+      background: linear-gradient(180deg, #fff 0%, #ccc 100%);
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    .bow-tail.left  { left: 28px;  transform: rotate(-14deg); transform-origin: top center; }
+    .bow-tail.right { right: 28px; transform: rotate(14deg);  transform-origin: top center; }
+
+    /* =============================================
+       RIBBON HIDE — when card opens, ribbon floats away
+    ============================================= */
+    .card-container.opening .ribbon-wrap,
+    .card-container.open    .ribbon-wrap {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-50px) scale(0.3) rotate(20deg);
+    }
+
+    /* =============================================
+       CLOSED CARD FACE
+    ============================================= */
+    .card-closed {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 20%, rgba(124,52,145,0.5) 0%, transparent 60%),
+        linear-gradient(150deg, #5A1D6B 0%, var(--brinjal) 45%, #1F0628 100%);
+      border: 2px solid var(--gold);
+      box-shadow:
+        0 24px 70px var(--shadow),
+        0 0 0 1px rgba(201,168,76,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1rem;
+      padding: 3rem 2.5rem;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Four corner bracket ornaments */
+    .card-closed::before,
+    .card-closed::after {
+      content: '';
+      position: absolute;
+      width: 55px;
+      height: 55px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.5;
+    }
+    .card-closed::before { top: 16px;    left: 16px;    border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+    .card-closed::after  { bottom: 16px; right: 16px;   border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+    .corner-tr { position: absolute; top: 16px;    right: 16px;  width: 55px; height: 55px; border: solid var(--gold); border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; opacity: 0.5; }
+    .corner-bl { position: absolute; bottom: 16px; left: 16px;   width: 55px; height: 55px; border: solid var(--gold); border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; opacity: 0.5; }
+
+    /* Cover crescent moon — floats gently */
+    .cover-moon {
+      font-size: 4rem;
+      line-height: 1;
+      animation: floatMoon 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 16px rgba(201,168,76,0.9));
+    }
+
+    @keyframes floatMoon {
+      0%, 100% { transform: translateY(0)    rotate(-8deg); }
+      50%       { transform: translateY(-10px) rotate(6deg);  }
+    }
+
+    /* Main cover heading */
+    .cover-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      text-align: center;
+      letter-spacing: 0.06em;
+      line-height: 1.35;
+      text-shadow: 0 0 24px rgba(201,168,76,0.65), 0 2px 5px rgba(0,0,0,0.45);
+    }
+
+    /* Gold horizontal rule */
+    .gold-rule {
+      width: 65%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      flex-shrink: 0;
+    }
+
+    /* Arabic inscription */
+    .cover-arabic {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.8rem;
+      color: var(--gold-pale);
+      opacity: 0.85;
+    }
+
+    /* Subtitle */
+    .cover-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(245,230,163,0.6);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Hide closed card when open */
+    .card-container.open .card-closed,
+    .card-container.opening .card-closed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* =============================================
+       OPEN BOOK — two-page spread
+    ============================================= */
+    .book {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Reveal book immediately when open class added */
+    .card-container.open .book {
+      opacity: 1;
+      pointer-events: all;
+      transition: opacity 0.01s 0.25s;
+    }
+
+    /* Central spine glow */
+    .book-spine {
+      position: absolute;
+      top: 0;
+      left: calc(50% - 3px);
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold) 50%, var(--gold-light));
+      box-shadow: 0 0 14px rgba(201,168,76,0.6);
+      border-radius: 3px;
+      z-index: 5;
+    }
+
+    /* LEFT PAGE */
+    .page-left {
+      position: absolute;
+      top: 0; left: 0;
+      width: calc(50% - 3px);
+      height: 100%;
+      border-radius: 14px 0 0 14px;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 30%, rgba(90,29,107,0.6) 0%, transparent 70%),
+        linear-gradient(155deg, #541762 0%, var(--brinjal) 100%);
+      border: 2px solid var(--gold);
+      border-right: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      /* Slight perspective lean for depth */
+      transform: rotateY(-18deg);
+      transform-origin: right center;
+      transition: transform 0.9s 0.25s cubic-bezier(0.35, 0, 0.15, 1);
+    }
+
+    .card-container.open .page-left {
+      transform: rotateY(-22deg);
+    }
+
+    /* RIGHT PAGE */
+    .page-right {
+      position: absolute;
+      top: 0; right: 0;
+      width: calc(50% - 3px);
+      height: 100%;
+      border-radius: 0 14px 14px 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 40% 60%, rgba(60,16,74,0.7) 0%, transparent 70%),
+        linear-gradient(200deg, var(--brinjal) 0%, #2A0833 100%);
+      border: 2px solid var(--gold);
+      border-left: none;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      transform: rotateY(18deg);
+      transform-origin: left center;
+      transition: transform 0.9s 0.25s cubic-bezier(0.35, 0, 0.15, 1);
+    }
+
+    .card-container.open .page-right {
+      transform: rotateY(22deg);
+    }
+
+    /* =============================================
+       LEFT PAGE CONTENT
+    ============================================= */
+    .left-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.8rem 1.2rem;
+      opacity: 0;
+      transform: translateX(12px);
+      transition: opacity 0.65s 0.95s ease, transform 0.65s 0.95s ease;
+    }
+
+    .card-container.open .left-content {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .left-moon {
+      font-size: 2.8rem;
+      filter: drop-shadow(0 0 14px rgba(201,168,76,0.85));
+      animation: floatMoon 5.5s ease-in-out infinite;
+    }
+
+    .left-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(0.72rem, 2.5vw, 0.92rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      text-align: center;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      text-shadow: 0 0 12px rgba(201,168,76,0.6);
+    }
+
+    /* CSS geometric mandala ornament */
+    .mandala-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .mandala-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.45);
+    }
+
+    .ring-1 { width: 72px; height: 72px; }
+    .ring-2 { width: 50px; height: 50px; border-color: rgba(201,168,76,0.3); }
+    .ring-3 { width: 30px; height: 30px; border-color: rgba(201,168,76,0.55); }
+
+    .mandala-star {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.6rem;
+      animation: starPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(201,168,76,0.5)); }
+      50%       { filter: drop-shadow(0 0 12px rgba(201,168,76,1)); }
+    }
+
+    /* Arabic text on left page */
+    .left-arabic {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.3rem;
+      color: var(--gold-pale);
+      opacity: 0.75;
+      text-align: center;
+    }
+
+    /* =============================================
+       RIGHT PAGE CONTENT
+    ============================================= */
+    .right-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding: 1.6rem 1.4rem 1.6rem 1.2rem;
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity 0.65s 1.1s ease, transform 0.65s 1.1s ease;
+    }
+
+    .card-container.open .right-content {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Arabic dua at top of message */
+    .msg-dua {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.82rem, 2.5vw, 1rem);
+      font-weight: 600;
+      color: var(--gold-light);
+      text-align: center;
+      direction: rtl;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 12px rgba(201,168,76,0.5);
+      line-height: 1.6;
+    }
+
+    /* Salutation in script font */
+    .msg-salutation {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      text-shadow: 0 0 10px rgba(201,168,76,0.45);
+      line-height: 1.1;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Body paragraphs */
+    .msg-para {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.68rem, 2vw, 0.78rem);
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(253,250,243,0.84);
+    }
+
+    .msg-para em {
+      font-style: italic;
+      color: var(--gold-pale);
+    }
+
+    /* Closing line */
+    .msg-closing {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(245,230,163,0.65);
+      margin-top: 0.4rem;
+    }
+
+    /* Signature */
+    .msg-signature {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      text-shadow: 0 0 8px rgba(201,168,76,0.4);
+      line-height: 1.2;
+    }
+
+    /* =============================================
+       SPARKLE CANVAS — JS particle layer on top
+    ============================================= */
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* =============================================
+       CONTROL BUTTONS
+    ============================================= */
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Primary "Open" button */
+    .btn {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(0.6rem, 2vw, 0.75rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brinjal-dark);
+      background: linear-gradient(135deg, var(--gold-pale) 0%, var(--gold-light) 40%, var(--gold) 100%);
+      border: none;
+      border-radius: 50px;
+      padding: 0.9rem 2.2rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 5px 22px rgba(201,168,76,0.38),
+        0 0 0 1px rgba(201,168,76,0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Shine overlay */
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 55%);
+      border-radius: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 10px 32px rgba(201,168,76,0.55), 0 0 0 1px rgba(201,168,76,0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* Secondary "Close" button */
+    .btn-close {
+      color: var(--gold-pale);
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+      border: 1px solid rgba(201,168,76,0.38);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+
+    .btn-close::after { display: none; }
+
+    .btn-close:hover {
+      background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.08) 100%);
+      box-shadow: 0 8px 26px rgba(0,0,0,0.5);
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .hidden { display: none !important; }
+
+    /* =============================================
+       RESPONSIVE BREAKPOINTS
+    ============================================= */
+    @media (max-width: 480px) {
+      :root {
+        --card-w: min(92vw, 360px);
+        --card-h: 490px;
+      }
+
+      .left-title    { font-size: 0.7rem; }
+      .msg-salutation{ font-size: 1.3rem; }
+      .msg-para      { font-size: 0.67rem; }
+    }
+
+    @media (max-width: 360px) {
+      :root {
+        --card-w: 95vw;
+        --card-h: 470px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Particle sparkle canvas (rendered by JS) -->
+  <canvas id="sparkle-canvas"></canvas>
+
+  <!-- Background twinkling star field (populated by JS) -->
+  <div id="bg-stars"></div>
+
+  <!-- ============================
+       MAIN SCENE
+  ============================= -->
+  <div class="scene">
+
+    <!-- Ambient label -->
+    <p class="scene-label">✦ &nbsp; A Gift of Warmth &nbsp; ✦</p>
+
+    <!-- ============================
+         CARD CONTAINER
+    ============================= -->
+    <div class="card-container" id="card">
+
+      <!-- Glowing aura behind card -->
+      <div class="card-glow"></div>
+
+      <!-- ---- RIBBON ---- -->
+      <!-- The white ribbon that wraps the closed card -->
+      <div class="ribbon-wrap" id="ribbon">
+        <div class="ribbon-v"></div>   <!-- vertical strip  -->
+        <div class="ribbon-h"></div>   <!-- horizontal strip -->
+        <!-- Bow assembly -->
+        <div class="ribbon-bow">
+          <div class="bow-loop left"></div>
+          <div class="bow-loop right"></div>
+          <div class="bow-knot"></div>
+          <div class="bow-tail left"></div>
+          <div class="bow-tail right"></div>
+        </div>
+      </div>
+
+      <!-- ---- CLOSED CARD FRONT ---- -->
+      <div class="card-closed" id="card-closed">
+        <div class="corner-tr"></div>
+        <div class="corner-bl"></div>
+
+        <div class="cover-moon">🌙</div>
+
+        <div class="cover-title">Eid ul-Fitr<br>Mubarak</div>
+
+        <div class="gold-rule"></div>
+
+        <div class="cover-arabic">عيد مبارك</div>
+
+        <div class="gold-rule"></div>
+
+        <p class="cover-subtitle">May joy find you always</p>
+      </div>
+
+      <!-- ---- OPEN BOOK ---- -->
+      <!-- Revealed when .open class is added to #card -->
+      <div class="book" id="book">
+
+        <!-- Central spine line -->
+        <div class="book-spine"></div>
+
+        <!-- LEFT PAGE — decorative illustration side -->
+        <div class="page-left">
+          <div class="left-content">
+            <div class="left-moon">🌙</div>
+
+            <div class="left-title">
+              Eid<br>ul-Fitr<br>Mubarak
+            </div>
+
+            <div class="gold-rule" style="width:80%"></div>
+
+            <!-- CSS Mandala ornament -->
+            <div class="mandala-wrap">
+              <div class="mandala-ring ring-1"></div>
+              <div class="mandala-ring ring-2"></div>
+              <div class="mandala-ring ring-3"></div>
+              <div class="mandala-star">✦</div>
+            </div>
+
+            <div class="gold-rule" style="width:80%"></div>
+
+            <div class="left-arabic">عيد مبارك</div>
+          </div>
+        </div>
+
+        <!-- RIGHT PAGE — greeting message -->
+        <div class="page-right">
+          <div class="right-content">
+
+            <!-- Arabic Dua at the top -->
+            <div class="msg-dua">تَقَبَّلَ اللهُ مِنَّا وَمِنكُم</div>
+
+            <div class="gold-rule" style="width:90%; margin: 0.3rem 0;"></div>
+
+            <div class="msg-salutation">Dearest Soul,</div>
+
+            <p class="msg-para">
+              May this blessed <em>Eid ul-Fitr</em> fill your heart with
+              joy, your home with peace, and your life with Allah's
+              endless mercy and grace.
+            </p>
+
+            <p class="msg-para">
+              Wishing you and your loved ones a celebration as radiant
+              and beautiful as the moonlit night that welcomed it.
+            </p>
+
+            <div class="gold-rule" style="width:90%; margin: 0.4rem 0;"></div>
+
+            <p class="msg-closing">Warm Wishes,</p>
+
+            <div class="msg-signature">Rida Shahid</div>
+          </div>
+        </div>
+
+      </div><!-- end .book -->
+
+    </div><!-- end .card-container -->
+
+    <!-- ============================
+         BUTTONS
+    ============================= -->
+    <div class="btn-row">
+      <button class="btn" id="btn-open" onclick="openCard()">
+        ✦ &nbsp; Open Card
+      </button>
+      <button class="btn btn-close hidden" id="btn-close" onclick="closeCard()">
+        ✦ &nbsp; Close Card
+      </button>
+    </div>
+
+  </div><!-- end .scene -->
+
+
+  <!-- ============================
+       JAVASCRIPT
+  ============================= -->
+  <script>
+    /* ------------------------------------------
+       1. BACKGROUND STAR FIELD
+       Injects tiny twinkling dots into #bg-stars
+    ------------------------------------------ */
+    (function buildStars() {
+      const wrap  = document.getElementById('bg-stars');
+      const total = 130;
+
+      for (let i = 0; i < total; i++) {
+        const el   = document.createElement('span');
+        const size = (Math.random() * 2.4 + 0.4).toFixed(1);
+
+        el.style.cssText = [
+          `width:${size}px`,
+          `height:${size}px`,
+          `top:${(Math.random() * 100).toFixed(2)}%`,
+          `left:${(Math.random() * 100).toFixed(2)}%`,
+          `--dur:${(2.5 + Math.random() * 4.5).toFixed(1)}s`,
+          `--delay:${(Math.random() * 6).toFixed(1)}s`,
+          `--op:${(0.25 + Math.random() * 0.65).toFixed(2)}`,
+        ].join(';');
+
+        wrap.appendChild(el);
+      }
+    })();
+
+
+    /* ------------------------------------------
+       2. SPARKLE PARTICLE SYSTEM
+       Canvas-based golden sparkle burst effect
+    ------------------------------------------ */
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx    = canvas.getContext('2d');
+
+    let particles = [];   // Active particle array
+    let rafId     = null; // requestAnimationFrame ID
+
+    /** Keep canvas full-viewport size */
+    function resizeCanvas() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+
+    /** A single sparkle particle */
+    class Sparkle {
+      constructor(x, y) {
+        this.x     = x;
+        this.y     = y;
+        // Random velocity — mostly upward
+        this.vx    = (Math.random() - 0.5) * 6;
+        this.vy    = -(Math.random() * 5 + 1.5);
+        this.life  = 1;                               // 1 = full, 0 = dead
+        this.decay = 0.011 + Math.random() * 0.018;  // fade rate
+        this.size  = 2 + Math.random() * 4;
+        // Alternate between gold tones
+        const palette = ['#E8C96A','#C9A84C','#F5E6A3','#FFF0B3','#D4A017'];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+        this.isStar = Math.random() > 0.45; // star or circle shape
+      }
+
+      update() {
+        this.x    += this.vx;
+        this.y    += this.vy;
+        this.vy   += 0.09;       // gravity pull
+        this.life -= this.decay;
+      }
+
+      draw() {
+        if (this.life <= 0) return;
+        ctx.save();
+        ctx.globalAlpha  = Math.max(0, this.life);
+        ctx.fillStyle    = this.color;
+        ctx.shadowColor  = this.color;
+        ctx.shadowBlur   = 10;
+
+        if (this.isStar) {
+          drawStar(ctx, this.x, this.y, 4, this.size, this.size * 0.4);
+        } else {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    /** Draw a 4-point star polygon */
+    function drawStar(c, cx, cy, spikes, outer, inner) {
+      const step = Math.PI / spikes;
+      let angle  = -(Math.PI / 2); // start pointing up
+      c.beginPath();
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = (i % 2 === 0) ? outer : inner;
+        c.lineTo(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r);
+        angle += step;
+      }
+      c.closePath();
+      c.fill();
+    }
+
+    /** Spawn a burst of sparkles at (x, y) */
+    function burst(x, y, count) {
+      for (let i = 0; i < count; i++) {
+        particles.push(new Sparkle(x, y));
+      }
+    }
+
+    /** Main animation loop */
+    function tickParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Update and draw each particle; remove dead ones
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => { p.update(); p.draw(); });
+
+      if (particles.length > 0) {
+        rafId = requestAnimationFrame(tickParticles);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        rafId = null;
+      }
+    }
+
+    /** Launch the main celebration sparkle shower */
+    function celebrationBurst() {
+      const rect = document.getElementById('card').getBoundingClientRect();
+      const cx   = rect.left + rect.width  / 2;
+      const cy   = rect.top  + rect.height / 2;
+
+      // Multiple staggered burst origins
+      const origins = [
+        { x: cx,              y: cy              },
+        { x: rect.left + 50,  y: rect.top  + 60  },
+        { x: rect.right - 50, y: rect.top  + 60  },
+        { x: cx,              y: rect.top  + 30  },
+        { x: cx - 60,         y: cy              },
+        { x: cx + 60,         y: cy              },
+      ];
+
+      origins.forEach((pt, i) => {
+        setTimeout(() => {
+          burst(pt.x, pt.y, 30);
+          if (!rafId) tickParticles();
+        }, i * 160);
+      });
+    }
+
+    /** Ambient sparkle — gentle sparkles along card border when closed */
+    function ambientBurst() {
+      const rect = document.getElementById('card').getBoundingClientRect();
+      const t    = Math.random();
+      const side = Math.floor(Math.random() * 4);
+      let x, y;
+      // Pick random point on one of the four card edges
+      if (side === 0) { x = rect.left + t * rect.width;  y = rect.top;    }
+      if (side === 1) { x = rect.right;                  y = rect.top    + t * rect.height; }
+      if (side === 2) { x = rect.left + t * rect.width;  y = rect.bottom; }
+      if (side === 3) { x = rect.left;                   y = rect.top    + t * rect.height; }
+
+      burst(x, y, 4);
+      if (!rafId) tickParticles();
+    }
+    // Run ambient sparkles every 2.5 seconds
+    setInterval(ambientBurst, 2500);
+
+
+    /* ------------------------------------------
+       3. CARD OPEN / CLOSE LOGIC
+    ------------------------------------------ */
+    const cardEl   = document.getElementById('card');
+    const btnOpen  = document.getElementById('btn-open');
+    const btnClose = document.getElementById('btn-close');
+    let   isOpen   = false;
+
+    /** Open the card: hide ribbon → reveal book → sparkles */
+    function openCard() {
+      if (isOpen) return;
+      isOpen = true;
+
+      // Step 1: "opening" class triggers ribbon fade-out CSS transition
+      cardEl.classList.add('opening');
+
+      // Step 2: After ribbon finishes fading, switch to full "open" state
+      //         which reveals the two-page book
+      setTimeout(function() {
+        cardEl.classList.remove('opening');
+        cardEl.classList.add('open');
+      }, 500);
+
+      // Step 3: Fire sparkle celebration slightly after book opens
+      setTimeout(celebrationBurst, 850);
+
+      // Swap buttons
+      btnOpen.classList.add('hidden');
+      btnClose.classList.remove('hidden');
+    }
+
+    /** Close the card: reverse animations */
+    function closeCard() {
+      if (!isOpen) return;
+      isOpen = false;
+
+      // Removing "open" class reverses all CSS transitions automatically
+      cardEl.classList.remove('open');
+
+      // Swap buttons
+      btnClose.classList.add('hidden');
+      btnOpen.classList.remove('hidden');
+    }
+
+  </script>
+
+</body>
+</html>
